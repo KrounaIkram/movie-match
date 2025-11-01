@@ -1,0 +1,211 @@
+/* src/pages/Auth/Register.css */
+.register-bg {
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-attachment: fixed;
+}
+
+.register-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.register-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border-radius: 28px;
+  padding: 32px;
+  width: 100%;
+  max-width: 430px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  animation: floatIn 0.8s ease-out;
+  position: relative;
+  overflow: hidden;
+}
+
+.register-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  opacity: 0.05;
+  z-index: -1;
+}
+
+@keyframes floatIn {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.toolbar-gradient {
+  --background: linear-gradient(90deg, #667eea, #764ba2);
+}
+
+.title-glow {
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  font-weight: 700;
+}
+
+.header-animation h1 {
+  animation: pulse 2s infinite;
+  color: #333;
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+.subtitle-fade {
+  animation: fadeIn 1s ease-out 0.3s both;
+  color: #666;
+  font-size: 16px;
+  margin: 0;
+}
+
+.avatar-container {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.profile-avatar {
+  width: 100px;
+  height: 100px;
+  border: 4px solid #667eea;
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+  transition: all 0.3s ease;
+}
+
+.profile-avatar.has-photo {
+  border-color: #4ade80;
+  animation: bounce 0.6s ease;
+}
+
+.avatar-img {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatar-icon {
+  font-size: 44px;
+  color: #aaa;
+}
+
+.camera-btn {
+  position: absolute;
+  bottom: -8px;
+  right: -8px;
+  --border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  --background: #667eea;
+  --color: white;
+  animation: bounce 2s infinite;
+}
+
+.field-wrapper {
+  margin-bottom: 16px;
+  animation: slideIn 0.5s ease-out both;
+}
+
+.input-glow {
+  --background: white;
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.input-glow:focus-within {
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+  transform: translateY(-2px);
+}
+
+.input-icon {
+  color: #667eea;
+  font-size: 20px;
+  margin-right: 8px;
+}
+
+.label-float {
+  font-weight: 600 !important;
+  color: #333 !important;
+  font-size: 14px;
+}
+
+.custom-input {
+  --padding-start: 12px;
+  --padding-end: 12px;
+}
+
+.error-bounce, .error-slide {
+  display: block;
+  margin: 6px 0 0 12px;
+  font-size: 13px;
+  animation: bounce 0.4s ease;
+}
+
+.submit-btn {
+  --border-radius: 16px;
+  height: 56px;
+  font-weight: 600;
+  font-size: 17px;
+  margin-top: 24px;
+  --background: linear-gradient(90deg, #667eea, #764ba2);
+  --box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+  text-transform: none;
+  transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+  transform: translateY(-3px);
+  --box-shadow: 0 12px 30px rgba(102, 126, 234, 0.5);
+}
+
+.btn-icon {
+  margin-left: 8px;
+  animation: pulse 1.5s infinite;
+}
+
+.footer-link {
+  margin-top: 24px;
+  animation: fadeIn 1s ease-out 0.8s both;
+}
+
+.login-link {
+  color: #667eea;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  transition: color 0.3s ease;
+}
+
+.login-link:hover {
+  color: #764ba2;
+}
+
+@media (max-width: 480px) {
+  .register-card { padding: 24px; border-radius: 20px; }
+  .header-animation h1 { font-size: 24px; }
+}

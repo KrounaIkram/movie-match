@@ -1,0 +1,330 @@
+/* src/pages/Admin.css */
+.admin-bg {
+  --background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #667eea 100%);
+  background-attachment: fixed;
+}
+
+.admin-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* === TOOLBAR === */
+.toolbar-gradient {
+  --background: linear-gradient(90deg, #1e3c72, #2a5298);
+  --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.title-glow {
+  font-weight: 700;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-shadow: 0 0 12px rgba(102, 126, 234, 0.5);
+}
+
+/* === PROFIL === */
+.profile-btn { --padding-end: 0; --padding-start: 0; }
+.profile-avatar {
+  width: 44px;
+  height: 44px;
+  border: 3px solid white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease;
+}
+.profile-avatar:hover { transform: scale(1.1); }
+
+/* === POPOVER === */
+ion-popover {
+  --background: rgba(255, 255, 255, 0.97);
+  --box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+  --width: 220px;
+  --border-radius: 18px;
+}
+.popover-content { padding: 8px; }
+.profile-menu { --background: transparent; }
+.menu-item {
+  --background: transparent;
+  --padding-start: 16px;
+  border-radius: 14px;
+  margin: 4px 0;
+  transition: all 0.3s ease;
+}
+.menu-item:hover {
+  --background: rgba(102, 126, 234, 0.12);
+  transform: translateX(6px);
+}
+.logout-item { margin-top: 12px; border-top: 1px solid #eee; padding-top: 16px; }
+
+/* === WELCOME CARD === */
+.welcome-card {
+  --background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(14px);
+  border-radius: 24px;
+  margin-bottom: 32px;
+  animation: floatIn 1s ease-out;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.2);
+}
+
+.welcome-title {
+  font-size: 28px;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.welcome-text {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 17px;
+  margin: 12px 0;
+}
+
+.stats-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* === SECTION HEADER === */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 32px 0 16px;
+}
+
+.section-title {
+  font-size: 24px;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.toggle-btn {
+  --border-radius: 50%;
+  width: 44px;
+  height: 44px;
+}
+
+/* === USERS LIST === */
+.users-list {
+  --background: transparent;
+  padding: 0 8px;
+}
+
+.user-card {
+  --background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  margin: 12px 0;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  transition: all 0.4s ease;
+  animation: fadeInUp 0.6s ease-out both;
+}
+
+.user-card:hover {
+  transform: translateY(-6px);
+  --background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.22);
+}
+
+.user-content {
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.user-avatar {
+  width: 50px;
+  height: 50px;
+  border: 2px solid white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.user-details h3 {
+  margin: 0 0 4px;
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.user-details p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+}
+
+.status-toggle {
+  --handle-background-checked: #4cd964;
+  --background-checked: rgba(76, 217, 100, 0.3);
+}
+
+/* === ADD MOVIE === */
+.add-movie-card {
+  --background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(14px);
+  border-radius: 24px;
+  margin: 20px 0;
+  animation: floatIn 0.8s ease-out;
+}
+
+.tmdb-search {
+  --background: rgba(255, 255, 255, 0.2);
+  --color: white;
+  --placeholder-color: rgba(255, 255, 255, 0.7);
+  --icon-color: white;
+  border-radius: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.search-btn {
+  --border-radius: 16px;
+  margin-top: 8px;
+  height: 48px;
+  font-weight: 600;
+}
+
+/* === RESULTS GRID === */
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.movie-result {
+  --background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  position: relative;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.movie-result:hover {
+  transform: translateY(-8px);
+  --background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+}
+
+.movie-poster {
+  height: 210px;
+  overflow: hidden;
+  position: relative;
+}
+
+.movie-poster ion-img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.no-poster {
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 36px;
+}
+
+.movie-info {
+  padding: 12px;
+  text-align: center;
+}
+
+.movie-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  margin: 0 0 4px;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.movie-year {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+}
+
+.add-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  --border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 16px;
+}
+
+/* === LOADING === */
+.loading-center {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.admin-spinner {
+  width: 60px;
+  height: 60px;
+  color: white;
+}
+
+/* === ANIMATIONS === */
+@keyframes floatIn {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-50px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.slide-left { animation: slideInLeft 0.6s ease-out both; }
+.slide-right { animation: slideInLeft 0.6s ease-out both; }
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .stats-row { justify-content: center; }
+  .results-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .welcome-title { font-size: 24px; }
+  .user-info { flex-direction: column; text-align: center; gap: 12px; }
+  .user-avatar { width: 40px; height: 40px; }
+  .results-grid {
+    grid-template-columns: 1fr;
+  }
+}
